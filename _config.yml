@@ -16,6 +16,7 @@
 title: Xueyuan's Tech Blog
 email: 1336582921@qq.com
 lang: zh_CN
+timezone: Asia/Shanghai
 description: > # this means to ignore newlines until "baseurl:"
   Xueyuan's Blog · 全栈开发与大模型工程化，十年质量工程做底座，兼 AI 音乐创作
 baseurl: "" # the subpath of your site, e.g. /blog
