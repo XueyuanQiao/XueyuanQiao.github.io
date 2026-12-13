@@ -68,9 +68,42 @@
     {% endif %}
 </head>
 <body class="{% if page.layout == 'landing' or page.is_landing %}is-landing{% endif %}">
-    <canvas class="bg-neural" aria-hidden="true"></canvas>
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="tech-backdrop" aria-hidden="true">
+        <div class="tech-aurora is-a"></div>
+        <div class="tech-aurora is-b"></div>
+        <div class="tech-aurora is-c"></div>
+        <div class="tech-grid"></div>
+        <svg class="tech-curves" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="bg-curve-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" class="bg-stop-a"></stop>
+                    <stop offset="50%" class="bg-stop-b"></stop>
+                    <stop offset="100%" class="bg-stop-c"></stop>
+                </linearGradient>
+            </defs>
+            <g class="bg-curve c1">
+                <path d="M-120 560 C 260 500, 640 340, 1080 250 S 1460 155, 1720 120" class="bg-curve-base"></path>
+                <path d="M-120 560 C 260 500, 640 340, 1080 250 S 1460 155, 1720 120" class="bg-curve-flow" pathLength="100"></path>
+            </g>
+            <g class="bg-curve c2">
+                <path d="M-120 635 C 320 565, 720 415, 1160 320 S 1500 225, 1720 190" class="bg-curve-base"></path>
+                <path d="M-120 635 C 320 565, 720 415, 1160 320 S 1500 225, 1720 190" class="bg-curve-flow" pathLength="100"></path>
+            </g>
+            <g class="bg-curve c3">
+                <path d="M-120 465 C 300 390, 740 275, 1180 185 S 1510 115, 1720 75" class="bg-curve-base"></path>
+                <path d="M-120 465 C 300 390, 740 275, 1180 185 S 1510 115, 1720 75" class="bg-curve-flow" pathLength="100"></path>
+            </g>
+        </svg>
+        <canvas class="particle-field" aria-hidden="true"></canvas>
+        <div class="tech-vlines">
+            <span class="tech-vline v1"><i class="tech-beam"></i></span>
+            <span class="tech-vline v2"><i class="tech-beam"></i></span>
+            <span class="tech-vline v3"><i class="tech-beam"></i></span>
+            <span class="tech-vline v4"><i class="tech-beam"></i></span>
+            <span class="tech-vline v5"><i class="tech-beam"></i></span>
+        </div>
+        <div class="tech-vignette"></div>
+    </div>
     <div class="read-progress" aria-hidden="true"></div>
 
     <button class="menu-toggle" aria-label="切换菜单" aria-controls="site-sidebar" aria-expanded="false" type="button"><span></span></button>

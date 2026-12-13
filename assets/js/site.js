@@ -22,7 +22,7 @@
       mode: "light",
       palette: "classic",
       themeColor: "#f2f5f3",
-      neural: ["rgba(15, 110, 88, 0.52)", "rgba(28, 110, 136, 0.52)", "rgba(15, 110, 88,"],
+      particle: { low: [15, 110, 88], high: [184, 124, 36], scan: [16, 138, 162], star: [15, 110, 88], alpha: 0.78, additive: false },
       matrix: ["rgba(15, 110, 88, 0.92)", "rgba(28, 110, 136, 0.52)"],
       viz: ["rgba(15,110,88,", "rgba(28,110,136,"]
     },
@@ -30,7 +30,7 @@
       mode: "dark",
       palette: "classic",
       themeColor: "#0c0d10",
-      neural: ["rgba(229, 181, 103, 0.82)", "rgba(70, 201, 162, 0.82)", "rgba(229, 181, 103,"],
+      particle: { low: [212, 152, 70], high: [252, 220, 156], scan: [84, 234, 190], star: [248, 228, 192], alpha: 1.0, additive: true },
       matrix: ["rgba(242, 203, 136, 0.95)", "rgba(229, 181, 103, 0.68)"],
       viz: ["rgba(229,181,103,", "rgba(70,201,162,"]
     },
@@ -38,7 +38,7 @@
       mode: "light",
       palette: "nebula",
       themeColor: "#f7f1eb",
-      neural: ["rgba(201, 93, 63, 0.52)", "rgba(116, 87, 200, 0.52)", "rgba(201, 93, 63,"],
+      particle: { low: [201, 93, 63], high: [116, 87, 200], scan: [0, 143, 154], star: [116, 87, 200], alpha: 0.76, additive: false },
       matrix: ["rgba(201, 93, 63, 0.92)", "rgba(116, 87, 200, 0.52)"],
       viz: ["rgba(201,93,63,", "rgba(0,143,154,"]
     },
@@ -46,7 +46,7 @@
       mode: "dark",
       palette: "nebula",
       themeColor: "#071326",
-      neural: ["rgba(106, 182, 255, 0.85)", "rgba(85, 230, 215, 0.85)", "rgba(106, 182, 255,"],
+      particle: { low: [64, 150, 255], high: [198, 134, 255], scan: [92, 248, 224], star: [255, 208, 162], alpha: 1.0, additive: true },
       matrix: ["rgba(158, 210, 255, 0.95)", "rgba(106, 182, 255, 0.70)"],
       viz: ["rgba(106,182,255,", "rgba(85,230,215,"]
     }
@@ -3593,10 +3593,10 @@
     if (!isTouchDevice) initTilt();
     if (!isTouchDevice) initSkillSpotlight();
     try {
-      if (isLanding && !isTouchDevice && !isNarrowScreen) addCleanup(initNeural());
+      if (!isNarrowScreen) initParticleField();
     } catch (err) {
-      // 神经网络背景失败不应阻断其他交互
-      if (window.console) console.warn("[site] initNeural failed:", err);
+      // 3D 点阵地形背景失败不应阻断其他交互
+      if (window.console) console.warn("[site] initParticleField failed:", err);
     }
     try { initAvatarSpin(); } catch (err) {
       if (window.console) console.warn("[site] initAvatarSpin failed:", err);
@@ -3758,178 +3758,243 @@
     });
   }
 
-  // ---------- Neural network background ----------
-  function initNeural() {
-    var canvas = doc.querySelector(".bg-neural");
-    if (!canvas || !canvas.getContext) return null;
-    if (prefersReducedMotion) return null;
-
+  // ---------- 3D Perspective Particle Terrain (from platform-example) ----------
+  function initParticleField() {
+    if (initParticleField._done) return;
+    var canvas = doc.querySelector(".particle-field");
+    if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = 0, h = 0;
-    var nodes = [];
-    var mouse = { x: -9999, y: -9999, active: false };
-    var rafId = 0;
-    var running = false;
+    if (!ctx) return;
+    initParticleField._done = true;
+
+    var fallbackPalette = {
+      low: [54, 137, 255],
+      high: [190, 120, 255],
+      scan: [83, 245, 219],
+      star: [255, 201, 154],
+      alpha: 0.95,
+      additive: true
+    };
+
+    function getPalette() {
+      var api = window.__auroraTheme;
+      return (api && api.getMeta && api.getMeta().particle) || fallbackPalette;
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+    var pointer = { sx: -9999, sy: -9999, smoothX: -9999, smoothY: -9999, active: false, glow: 0, wx: 0, wz: 0, strength: 0 };
+    var width = 0, height = 0, dpr = 1, frame = 0;
+    var focal = 1, horizon = 0, cx = 0, xMax = 1, dz = 1;
+    var stars = [];
+
+    var camHeight = 1.22;
+    var zNear = 1.45;
+    var zFar = 14.5;
+    var rows = 56;
+
+    function layout() {
+      focal = height * 0.95;
+      horizon = height * 0.42;
+      cx = width * 0.56;
+      dz = (zFar - zNear) / rows;
+      xMax = (zFar * (width * 0.6)) / focal + 1;
+      var starCount = Math.round(Math.min(90, Math.max(30, width / 22)));
+      stars = new Array(starCount);
+      for (var i = 0; i < starCount; i++) {
+        stars[i] = {
+          x: Math.random() * width,
+          y: Math.pow(Math.random(), 1.4) * horizon * 1.05,
+          r: 0.35 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 0.9
+        };
+      }
+    }
 
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      var rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width || window.innerWidth;
+      height = rect.height || window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
+      layout();
     }
 
-    function seed() {
-      var area = w * h;
-      var count = Math.max(36, Math.min(110, Math.floor(area / 16000)));
-      nodes = new Array(count).fill(0).map(function () {
-        return {
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
-          r: 1 + Math.random() * 1.6,
-          phase: Math.random() * Math.PI * 2,
-        };
-      });
+    function surface(x, z, t) {
+      return (
+        0.32 * Math.sin(x * 0.42 + t * 0.32) * Math.cos(z * 0.36 - t * 0.24) +
+        0.2 * Math.sin(x * 0.7 + z * 0.9 - t * 0.5) +
+        0.07 * Math.sin(x * 1.6 - z * 1.25 + t * 0.9)
+      );
     }
 
-    function step() {
-      if (!running || doc.hidden) return;
-      ctx.clearRect(0, 0, w, h);
+    function draw(now) {
+      var t = now / 1000;
+      var palette = getPalette();
+      ctx.clearRect(0, 0, width, height);
 
-      // Read active theme palette for neural nodes & edges
-      var themeApi = window.__auroraTheme;
-      var neuralPalette = (themeApi && themeApi.getMeta && themeApi.getMeta().neural) || ["rgba(106, 182, 255, 0.85)", "rgba(85, 230, 215, 0.85)", "rgba(106, 182, 255,"];
-      var nodeColor = neuralPalette[0];
-      var nodeColor2 = neuralPalette[1];
-      var lineBase = neuralPalette[2];
-
-      var t = performance.now() * 0.001;
-
-      // update
-      for (var i = 0; i < nodes.length; i++) {
-        var p = nodes[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10;
-        if (p.y > h + 10) p.y = -10;
-
-        // mouse repulsion / attraction
-        if (mouse.active) {
-          var dx = p.x - mouse.x;
-          var dy = p.y - mouse.y;
-          var d2 = dx * dx + dy * dy;
-          if (d2 < 22000) {
-            var d = Math.sqrt(d2) || 1;
-            var f = (1 - d / 150) * 0.6;
-            p.x += (dx / d) * f;
-            p.y += (dy / d) * f;
-          }
-        }
-      }
-
-      // edges
-      var maxDist = 130;
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        for (var j = i + 1; j < nodes.length; j++) {
-          var b = nodes[j];
-          var dx2 = a.x - b.x, dy2 = a.y - b.y;
-          var d22 = dx2 * dx2 + dy2 * dy2;
-          if (d22 < maxDist * maxDist) {
-            var alpha = (1 - Math.sqrt(d22) / maxDist) * 0.42;
-            ctx.strokeStyle = lineBase + alpha + ")";
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // mouse link
-      if (mouse.active) {
-        for (var k = 0; k < nodes.length; k++) {
-          var n = nodes[k];
-          var ddx = n.x - mouse.x, ddy = n.y - mouse.y;
-          var dd = Math.sqrt(ddx * ddx + ddy * ddy);
-          if (dd < 180) {
-            var al = (1 - dd / 180) * 0.6;
-            ctx.strokeStyle = lineBase + al + ")";
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // nodes (with subtle pulse)
-      for (var m = 0; m < nodes.length; m++) {
-        var nd = nodes[m];
-        var pulse = (Math.sin(t * 1.6 + nd.phase) + 1) * 0.5; // 0..1
-        var rad = nd.r + pulse * 0.6;
-        ctx.fillStyle = m % 5 === 0 ? nodeColor2 : nodeColor;
+      var sr = palette.star[0], sg = palette.star[1], sb = palette.star[2];
+      for (var si = 0; si < stars.length; si++) {
+        var st = stars[si];
+        var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+        var fade = 1 - st.y / (horizon * 1.1);
+        ctx.fillStyle = "rgba(" + sr + "," + sg + "," + sb + "," + (0.55 * tw * fade * palette.alpha) + ")";
         ctx.beginPath();
-        ctx.arc(nd.x, nd.y, rad, 0, Math.PI * 2);
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      rafId = requestAnimationFrame(step);
+      var lr = palette.low[0], lg = palette.low[1], lb = palette.low[2];
+      var hr = palette.high[0], hg = palette.high[1], hb = palette.high[2];
+      var cr = palette.scan[0], cg = palette.scan[1], cb = palette.scan[2];
+
+      // Reactive cursor spotlight across the entire viewport
+      pointer.glow += ((pointer.active ? 1 : 0) - pointer.glow) * 0.08;
+      if (pointer.active) {
+        if (pointer.smoothX < -5000) {
+          pointer.smoothX = pointer.sx;
+          pointer.smoothY = pointer.sy;
+        } else {
+          pointer.smoothX += (pointer.sx - pointer.smoothX) * 0.14;
+          pointer.smoothY += (pointer.sy - pointer.smoothY) * 0.14;
+        }
+      }
+      if (pointer.glow > 0.01 && pointer.smoothX > -1000) {
+        var spotRadius = Math.min(340, Math.max(220, width * 0.22));
+        var spot = ctx.createRadialGradient(
+          pointer.smoothX, pointer.smoothY, 0,
+          pointer.smoothX, pointer.smoothY, spotRadius
+        );
+        var spotAlpha = (palette.additive ? 0.22 : 0.14) * pointer.glow;
+        spot.addColorStop(0, "rgba(" + cr + "," + cg + "," + cb + "," + spotAlpha + ")");
+        spot.addColorStop(0.45, "rgba(" + hr + "," + hg + "," + hb + "," + (spotAlpha * 0.45) + ")");
+        spot.addColorStop(1, "rgba(" + lr + "," + lg + "," + lb + ",0)");
+        ctx.fillStyle = spot;
+        ctx.fillRect(
+          pointer.smoothX - spotRadius,
+          pointer.smoothY - spotRadius,
+          spotRadius * 2,
+          spotRadius * 2
+        );
+      }
+
+      var onGround = pointer.active && pointer.sy > horizon - 80;
+      pointer.strength += ((onGround ? 1 : 0) - pointer.strength) * 0.08;
+      if (onGround) {
+        var clampedSy = Math.max(pointer.sy, horizon + 28);
+        var pz = (camHeight * focal) / (clampedSy - horizon);
+        var px = ((pointer.sx - cx) * pz) / focal;
+        pointer.wx += (px - pointer.wx) * 0.12;
+        pointer.wz += (pz - pointer.wz) * 0.12;
+      }
+
+      var scanSpan = zFar - zNear + 6;
+      var scanZ = zFar + 2 - ((t * 1.45) % scanSpan);
+
+      if (palette.additive) ctx.globalCompositeOperation = "lighter";
+
+      for (var i = rows; i >= 0; i--) {
+        var z = zNear + i * dz;
+        var depth = (z - zNear) / (zFar - zNear);
+        var depthFade = Math.pow(1 - depth, 1.15) * clamp01(depth * 14 + 0.35);
+        if (depthFade <= 0.01) continue;
+        var diffZ = z - scanZ;
+        var scan = Math.exp(-(diffZ * diffZ) / 0.48);
+        var size = 0.75 + 2.35 * (zNear / z);
+        var visibleHalf = Math.min(xMax, ((width * 0.62 + 20) * z) / focal);
+        var startCol = Math.ceil(-visibleHalf / dz);
+        var endCol = Math.floor(visibleHalf / dz);
+        var offset = (i % 2) * dz * 0.5;
+
+        for (var c = startCol; c <= endCol; c++) {
+          var x = c * dz + offset;
+          var y = surface(x, z, t);
+          var cursorGlow = 0;
+          if (pointer.strength > 0.01) {
+            var ddx = x - pointer.wx;
+            var ddz = (z - pointer.wz) * 1.15;
+            var d2 = ddx * ddx + ddz * ddz;
+            if (d2 < 18) {
+              var d = Math.sqrt(d2);
+              var ridge = Math.exp(-d2 / 1.8);
+              var ripple = Math.sin(d * 3.8 - t * 5.2) * Math.exp(-d2 / 5.5);
+              y += pointer.strength * (0.78 * ridge + 0.18 * ripple);
+              cursorGlow = pointer.strength * clamp01(ridge * 1.15 + Math.max(0, ripple) * 0.75);
+            }
+          }
+          var sx = cx + (x * focal) / z;
+          var sy = horizon + ((camHeight - y) * focal) / z;
+          if (sy < horizon - 60 || sy > height + 6 || sx < -6 || sx > width + 6) continue;
+
+          var h = clamp01((y + 0.55) / 1.15);
+          var r = lerp(lr, hr, h);
+          var g = lerp(lg, hg, h);
+          var b = lerp(lb, hb, h);
+          var highlight = clamp01(scan + cursorGlow * 0.95);
+          if (highlight > 0.02) {
+            r = lerp(r, cr, highlight);
+            g = lerp(g, cg, highlight);
+            b = lerp(b, cb, highlight);
+          }
+          var alpha = palette.alpha * depthFade * (0.38 + 0.62 * h + 0.85 * highlight);
+          if (alpha < 0.015) continue;
+          ctx.fillStyle = "rgba(" + (r | 0) + "," + (g | 0) + "," + (b | 0) + "," + (alpha > 1 ? 1 : alpha) + ")";
+          var s = size * (1 + 0.65 * scan + 0.9 * cursorGlow);
+          ctx.fillRect(sx - s * 0.5, sy - s * 0.5, s, s);
+        }
+      }
+      ctx.globalCompositeOperation = "source-over";
+
+      if (!prefersReducedMotion && !doc.hidden) {
+        frame = requestAnimationFrame(draw);
+      }
     }
 
     function start() {
-      if (running || doc.hidden) return;
-      running = true;
-      rafId = requestAnimationFrame(step);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(draw);
     }
 
-    function stop() {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
+    function onVisibility() {
+      if (!doc.hidden && !prefersReducedMotion) start();
     }
 
     function onMove(e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
+      var rect = canvas.getBoundingClientRect();
+      pointer.sx = e.clientX - rect.left;
+      pointer.sy = e.clientY - rect.top;
+      if (!pointer.active && pointer.sy > horizon + 8) {
+        pointer.wz = (camHeight * focal) / (pointer.sy - horizon);
+        pointer.wx = ((pointer.sx - cx) * pointer.wz) / focal;
+      }
+      pointer.active = true;
     }
-    function onLeave() { mouse.active = false; }
-    var onResize = debounce(resize, 150);
-    var onVisibility = function () {
-      if (doc.hidden) stop();
-      else start();
-    };
 
-    window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    doc.documentElement.addEventListener("pointerleave", onLeave, { passive: true });
-    window.addEventListener("blur", onLeave);
+    function onLeave() {
+      pointer.active = false;
+    }
 
-    // Visibility pause
-    doc.addEventListener("visibilitychange", onVisibility);
+    var onResize = debounce(function () {
+      resize();
+      if (prefersReducedMotion) draw(performance.now());
+    }, 120);
 
     resize();
+    window.addEventListener("resize", onResize, { passive: true });
+    doc.addEventListener("visibilitychange", onVisibility);
+    doc.addEventListener("aurora:theme-change", function () {
+      if (prefersReducedMotion) draw(performance.now());
+    });
+    if (!prefersReducedMotion && !isTouchDevice) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      doc.documentElement.addEventListener("pointerleave", onLeave, { passive: true });
+      window.addEventListener("blur", onLeave);
+    }
     start();
-    return function () {
-      stop();
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointermove", onMove);
-      doc.documentElement.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("blur", onLeave);
-      doc.removeEventListener("visibilitychange", onVisibility);
-      ctx.clearRect(0, 0, w, h);
-    };
   }
 
   function debounce(fn, ms) {
