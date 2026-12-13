@@ -11,7 +11,7 @@ figure.highlight {
   padding: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #0a0e1c;
+  background: var(--code-bg, #08162b);
   border: 1px solid var(--surface-border);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
@@ -24,13 +24,13 @@ figure.highlight::before {
   content: "";
   display: block;
   height: 36px;
-  background: linear-gradient(180deg, #161b2c, #11162a);
+  background: linear-gradient(180deg, var(--code-bar-from, #102544), var(--code-bar-to, #0b1b34));
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   background-image:
     radial-gradient(circle at 16px 18px, #ff5f56 5px, transparent 6px),
     radial-gradient(circle at 38px 18px, #ffbd2e 5px, transparent 6px),
     radial-gradient(circle at 60px 18px, #27c93f 5px, transparent 6px),
-    linear-gradient(180deg, #161b2c, #11162a);
+    linear-gradient(180deg, var(--code-bar-from, #102544), var(--code-bar-to, #0b1b34));
 }
 
 .article-content pre code,
@@ -163,10 +163,124 @@ figure.highlight pre code {
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: 700; }
 
+/* ---------- Light Theme (松烟 / 暖砂): Paper-tinted Code Blocks ---------- */
 [data-theme="light"] .article-content pre,
 [data-theme="light"] .page-content pre,
 [data-theme="light"] .highlight pre,
 [data-theme="light"] figure.highlight {
-  background: #0e1426;
-  /* Keep code dark for readability even in light mode */
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--bg-1) 66%, var(--bg-2)) 0%,
+    var(--bg-2) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--surface-border));
+  box-shadow:
+    0 12px 30px color-mix(in srgb, var(--text-1) 8%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .article-content pre::before,
+[data-theme="light"] .page-content pre::before,
+[data-theme="light"] .highlight pre::before,
+[data-theme="light"] figure.highlight::before {
+  border-bottom: 1px solid var(--surface-border);
+  background-image:
+    radial-gradient(circle at 16px 18px, #ff5f56 5px, transparent 6px),
+    radial-gradient(circle at 38px 18px, #ffbd2e 5px, transparent 6px),
+    radial-gradient(circle at 60px 18px, #27c93f 5px, transparent 6px),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand) 6%, var(--bg-1)),
+      color-mix(in srgb, var(--brand) 3%, var(--bg-1))
+    );
+}
+
+[data-theme="light"] .article-content pre code,
+[data-theme="light"] .page-content pre code,
+[data-theme="light"] .highlight pre code,
+[data-theme="light"] figure.highlight pre code,
+[data-theme="light"] .hljs {
+  color: var(--text-1);
+}
+
+[data-theme="light"] .code-lang {
+  color: var(--text-3);
+}
+
+[data-theme="light"] .code-copy {
+  background: color-mix(in srgb, var(--text-1) 5%, transparent);
+  color: var(--text-2);
+  border-color: var(--surface-border);
+}
+
+[data-theme="light"] .code-copy:hover {
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 42%, transparent);
+}
+
+[data-theme="light"] .code-copy.is-copied {
+  color: var(--success-fg);
+  border-color: color-mix(in srgb, var(--success-fg) 42%, transparent);
+  background: color-mix(in srgb, var(--success-fg) 10%, transparent);
+}
+
+/* Highlight.js - Editorial Light */
+[data-theme="light"] .hljs-comment,
+[data-theme="light"] .hljs-quote {
+  color: var(--text-mute);
+}
+
+[data-theme="light"] .hljs-keyword,
+[data-theme="light"] .hljs-selector-tag,
+[data-theme="light"] .hljs-literal,
+[data-theme="light"] .hljs-section,
+[data-theme="light"] .hljs-link {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .hljs-function,
+[data-theme="light"] .hljs-title.function_,
+[data-theme="light"] .hljs-title {
+  color: var(--brand);
+}
+
+[data-theme="light"] .hljs-string,
+[data-theme="light"] .hljs-attr,
+[data-theme="light"] .hljs-template-tag,
+[data-theme="light"] .hljs-template-variable,
+[data-theme="light"] .hljs-meta-string {
+  color: #0e7a56;
+}
+
+[data-theme="light"] .hljs-number,
+[data-theme="light"] .hljs-regexp,
+[data-theme="light"] .hljs-built_in,
+[data-theme="light"] .hljs-builtin-name {
+  color: #b45309;
+}
+
+[data-theme="light"] .hljs-name,
+[data-theme="light"] .hljs-tag,
+[data-theme="light"] .hljs-selector-id,
+[data-theme="light"] .hljs-selector-class {
+  color: #1d5fa7;
+}
+
+[data-theme="light"] .hljs-variable {
+  color: #be185d;
+}
+
+[data-theme="light"] .hljs-type,
+[data-theme="light"] .hljs-class .hljs-title {
+  color: var(--brand-2);
+}
+
+[data-theme="light"] .hljs-meta,
+[data-theme="light"] .hljs-deletion {
+  color: var(--danger-fg);
+}
+
+[data-theme="light"] .hljs-addition {
+  color: var(--success-fg);
 }

@@ -796,7 +796,13 @@
 
     if (progress > 0.84) {
       var darken = clamp((progress - 0.84) / 0.16, 0, 1);
-      var arrivalColor = launchArrivalTheme === "light" ? "235,239,247" : "3,5,12";
+      var arrivalPalette = {
+        "classic-light": "242,245,243",
+        "classic-dark": "12,13,16",
+        "nebula-light": "247,241,235",
+        "nebula-dark": "7,19,38"
+      };
+      var arrivalColor = arrivalPalette[launchArrivalTheme] || "7,19,38";
       launchContext.fillStyle = "rgba(" + arrivalColor + "," + darken * 0.96 + ")";
       launchContext.fillRect(0, 0, width, height);
     }
@@ -812,11 +818,18 @@
     launchTransition.style.setProperty("--launch-y", badgeBounds.top + badgeBounds.height * 0.5 + "px");
     launchTransition.setAttribute("aria-hidden", "false");
     try {
-      launchArrivalTheme = window.localStorage.getItem("aurora-theme") === "light" ? "light" : "dark";
+      var storedTheme = window.localStorage.getItem("aurora-theme");
+      if (storedTheme === "classic-light" || storedTheme === "classic-dark" || storedTheme === "nebula-light" || storedTheme === "nebula-dark") {
+        launchArrivalTheme = storedTheme;
+      } else if (storedTheme === "light") {
+        launchArrivalTheme = "classic-light";
+      } else {
+        launchArrivalTheme = "nebula-dark";
+      }
     } catch (error) {
-      launchArrivalTheme = "dark";
+      launchArrivalTheme = "nebula-dark";
     }
-    launchTransition.classList.toggle("is-light-arrival", launchArrivalTheme === "light");
+    launchTransition.classList.toggle("is-light-arrival", launchArrivalTheme === "classic-light" || launchArrivalTheme === "nebula-light");
     launchTransition.classList.add("is-active");
     document.body.classList.add("is-site-launching");
     buildWarpStars();

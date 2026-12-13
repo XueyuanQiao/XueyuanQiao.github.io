@@ -16,52 +16,140 @@
   var STORE_KEY = "aurora-theme";
   var pageCleanups = [];
 
-  // ========== Theme ==========
-  function syncThemeEnvironment(theme) {
-    root.setAttribute("data-theme", theme);
-    root.style.colorScheme = theme;
+  // ========== Theme (4 presets: classic/nebula x light/dark) ==========
+  var THEME_PRESETS = {
+    "classic-light": {
+      mode: "light",
+      palette: "classic",
+      themeColor: "#f2f5f3",
+      neural: ["rgba(15, 110, 88, 0.52)", "rgba(28, 110, 136, 0.52)", "rgba(15, 110, 88,"],
+      matrix: ["rgba(15, 110, 88, 0.92)", "rgba(28, 110, 136, 0.52)"],
+      viz: ["rgba(15,110,88,", "rgba(28,110,136,"]
+    },
+    "classic-dark": {
+      mode: "dark",
+      palette: "classic",
+      themeColor: "#0c0d10",
+      neural: ["rgba(229, 181, 103, 0.82)", "rgba(70, 201, 162, 0.82)", "rgba(229, 181, 103,"],
+      matrix: ["rgba(242, 203, 136, 0.95)", "rgba(229, 181, 103, 0.68)"],
+      viz: ["rgba(229,181,103,", "rgba(70,201,162,"]
+    },
+    "nebula-light": {
+      mode: "light",
+      palette: "nebula",
+      themeColor: "#f7f1eb",
+      neural: ["rgba(201, 93, 63, 0.52)", "rgba(116, 87, 200, 0.52)", "rgba(201, 93, 63,"],
+      matrix: ["rgba(201, 93, 63, 0.92)", "rgba(116, 87, 200, 0.52)"],
+      viz: ["rgba(201,93,63,", "rgba(0,143,154,"]
+    },
+    "nebula-dark": {
+      mode: "dark",
+      palette: "nebula",
+      themeColor: "#071326",
+      neural: ["rgba(106, 182, 255, 0.85)", "rgba(85, 230, 215, 0.85)", "rgba(106, 182, 255,"],
+      matrix: ["rgba(158, 210, 255, 0.95)", "rgba(106, 182, 255, 0.70)"],
+      viz: ["rgba(106,182,255,", "rgba(85,230,215,"]
+    }
+  };
+
+  function resolvePreset(raw) {
+    if (raw && THEME_PRESETS[raw]) return raw;
+    if (raw === "light") return "classic-light";
+    return "nebula-dark";
+  }
+
+  function currentPreset() {
+    return resolvePreset(root.getAttribute("data-preset"));
+  }
+
+  window.__auroraTheme = {
+    presets: THEME_PRESETS,
+    currentPreset: currentPreset,
+    getMeta: function () { return THEME_PRESETS[currentPreset()]; }
+  };
+
+  function syncThemeEnvironment(preset) {
+    var key = resolvePreset(preset);
+    var meta = THEME_PRESETS[key];
+    root.setAttribute("data-theme", meta.mode);
+    root.setAttribute("data-palette", meta.palette);
+    root.setAttribute("data-preset", key);
+    root.style.colorScheme = meta.mode;
 
     var themeColor = doc.querySelector('meta[name="theme-color"]');
-    if (themeColor) {
-      themeColor.content = themeColor.getAttribute("data-theme-color-" + theme) ||
-        (theme === "light" ? "#eceff7" : "#0b1020");
-    }
+    if (themeColor) themeColor.content = meta.themeColor;
 
     var colorScheme = doc.querySelector('meta[name="color-scheme"]');
-    if (colorScheme) colorScheme.content = theme;
+    if (colorScheme) colorScheme.content = meta.mode;
   }
 
-  function applyTheme(theme) {
-    var t = theme === "light" ? "light" : "dark";
-    syncThemeEnvironment(t);
-    syncThemeToggle(t);
-  }
-
-  function syncThemeToggle(theme) {
-    var btns = doc.querySelectorAll("[data-theme-toggle]");
-    btns.forEach(function (btn) {
-      var isLight = theme === "light";
-      btn.setAttribute("aria-pressed", isLight ? "true" : "false");
-      // 让屏幕阅读器读出"切换到亮/暗色"，更具行动指向性
-      btn.setAttribute(
-        "aria-label",
-        isLight ? "切换到暗色模式" : "切换到亮色模式"
-      );
+  function syncThemeToggle(preset) {
+    var key = resolvePreset(preset);
+    doc.querySelectorAll("[data-theme-preset]").forEach(function (btn) {
+      var active = btn.getAttribute("data-theme-preset") === key;
+      btn.setAttribute("aria-checked", active ? "true" : "false");
     });
+  }
+
+  function applyTheme(preset) {
+    var key = resolvePreset(preset);
+    syncThemeEnvironment(key);
+    syncThemeToggle(key);
+    doc.dispatchEvent(new CustomEvent("aurora:theme-change", { detail: { preset: key } }));
   }
 
   function initTheme() {
     var saved;
     try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
-    // 默认暗色：仅在用户显式保存为 light 时使用亮色
-    var theme = saved === "light" ? "light" : "dark";
-    applyTheme(theme);
+    applyTheme(resolvePreset(saved));
   }
 
-  function toggleTheme() {
-    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    applyTheme(next);
-    try { localStorage.setItem(STORE_KEY, next); } catch (e) {}
+  function setThemePreset(nextPreset, event) {
+    var key = resolvePreset(nextPreset);
+    if (key === currentPreset()) return;
+
+    var commit = function () {
+      applyTheme(key);
+      try { localStorage.setItem(STORE_KEY, key); } catch (e) {}
+    };
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof doc.startViewTransition !== "function" || reduceMotion) {
+      commit();
+      return;
+    }
+
+    var x = event && typeof event.clientX === "number" && event.clientX > 0 ? event.clientX : 120;
+    var y = event && typeof event.clientY === "number" && event.clientY > 0 ? event.clientY : window.innerHeight - 60;
+    var radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    root.classList.add("is-theme-transitioning");
+    var transition = doc.startViewTransition(commit);
+    transition.ready
+      .then(function () {
+        root.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + radius + "px at " + x + "px " + y + "px)"
+            ]
+          },
+          {
+            duration: 640,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      })
+      .catch(function () {});
+    transition.finished
+      .catch(function () {})
+      .finally(function () {
+        root.classList.remove("is-theme-transitioning");
+      });
   }
 
   initTheme();
@@ -141,12 +229,14 @@
     });
     syncMenuA11y(false);
 
-    // Theme toggle button(s)
-    doc.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", toggleTheme);
+    // Theme preset switcher buttons
+    doc.querySelectorAll("[data-theme-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        setThemePreset(btn.getAttribute("data-theme-preset"), event);
+      });
     });
-    // 初始挂载后再同步一次按钮状态（applyTheme 在 DOM 解析前就调用过）
-    syncThemeToggle(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+    // 初始挂载后再同步一次按钮激活态（applyTheme 在 DOM 解析前就调用过）
+    syncThemeToggle(currentPreset());
 
     // Reading progress + back to top: share one rAF-throttled scroll handler.
     var progress = doc.querySelector(".read-progress");
@@ -3336,15 +3426,21 @@
       }
     }
 
+    function getVisualizerPalette() {
+      var api = window.__auroraTheme;
+      return (api && api.getMeta && api.getMeta().viz) || ["rgba(106,182,255,", "rgba(85,230,215,"];
+    }
+
     function drawIdleVisualizer() {
       if (!canvasContext || !canvas || !visualizerWidth || !visualizerHeight) return;
       var width = visualizerWidth;
       var height = visualizerHeight;
+      var viz = getVisualizerPalette();
       canvasContext.clearRect(0, 0, width, height);
       var gradient = canvasContext.createLinearGradient(0, height, width, 0);
-      gradient.addColorStop(0, "rgba(141,124,255,0.02)");
-      gradient.addColorStop(0.55, "rgba(141,124,255,0.22)");
-      gradient.addColorStop(1, "rgba(89,227,255,0.46)");
+      gradient.addColorStop(0, viz[0] + "0.02)");
+      gradient.addColorStop(0.55, viz[0] + "0.24)");
+      gradient.addColorStop(1, viz[1] + "0.48)");
       canvasContext.fillStyle = gradient;
       var count = 34;
       var gap = 4;
@@ -3356,16 +3452,21 @@
       }
     }
 
+    doc.addEventListener("aurora:theme-change", function () {
+      if (!audio || audio.paused) drawIdleVisualizer();
+    });
+
     function drawActiveVisualizer() {
       if (!canvasContext || !canvas || !analyser || !frequencyData || reducedMotion || !visualizerWidth || !visualizerHeight) return;
       analyser.getByteFrequencyData(frequencyData);
       var width = visualizerWidth;
       var height = visualizerHeight;
+      var viz = getVisualizerPalette();
       canvasContext.clearRect(0, 0, width, height);
       var gradient = canvasContext.createLinearGradient(width * 0.25, height, width, 0);
-      gradient.addColorStop(0, "rgba(141,124,255,0.08)");
-      gradient.addColorStop(0.55, "rgba(141,124,255,0.58)");
-      gradient.addColorStop(1, "rgba(89,227,255,0.88)");
+      gradient.addColorStop(0, viz[0] + "0.08)");
+      gradient.addColorStop(0.55, viz[0] + "0.58)");
+      gradient.addColorStop(1, viz[1] + "0.88)");
       canvasContext.fillStyle = gradient;
       var count = Math.min(42, frequencyData.length);
       var gap = 3;
@@ -3701,11 +3802,12 @@
       if (!running || doc.hidden) return;
       ctx.clearRect(0, 0, w, h);
 
-      // Read CSS variables for theme
-      var theme = doc.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var nodeColor = theme === "light" ? "rgba(85, 102, 255, 0.55)" : "rgba(124, 140, 255, 0.85)";
-      var nodeColor2 = theme === "light" ? "rgba(26, 169, 201, 0.55)" : "rgba(89, 227, 255, 0.85)";
-      var lineBase = theme === "light" ? "rgba(85, 102, 255," : "rgba(124, 140, 255,";
+      // Read active theme palette for neural nodes & edges
+      var themeApi = window.__auroraTheme;
+      var neuralPalette = (themeApi && themeApi.getMeta && themeApi.getMeta().neural) || ["rgba(106, 182, 255, 0.85)", "rgba(85, 230, 215, 0.85)", "rgba(106, 182, 255,"];
+      var nodeColor = neuralPalette[0];
+      var nodeColor2 = neuralPalette[1];
+      var lineBase = neuralPalette[2];
 
       var t = performance.now() * 0.001;
 
@@ -4159,9 +4261,10 @@
       ctx.fillStyle = "rgba(8, 12, 28, 0.18)";
       ctx.fillRect(0, 0, w, h);
 
-      var theme = doc.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var head = theme === "light" ? "rgba(85,102,255,0.95)" : "rgba(180,210,255,0.95)";
-      var body = theme === "light" ? "rgba(85,102,255,0.55)" : "rgba(124,140,255,0.7)";
+      var themeApi = window.__auroraTheme;
+      var matrixPalette = (themeApi && themeApi.getMeta && themeApi.getMeta().matrix) || ["rgba(158, 210, 255, 0.95)", "rgba(106, 182, 255, 0.70)"];
+      var head = matrixPalette[0];
+      var body = matrixPalette[1];
 
       ctx.font = "12px JetBrains Mono, ui-monospace, monospace";
       ctx.textBaseline = "top";

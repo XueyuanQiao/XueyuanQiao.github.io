@@ -1,10 +1,10 @@
 {% assign asset_version = site.time | date: '%s' %}
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-palette="nebula">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#0b1020" data-theme-color-dark="#0b1020" data-theme-color-light="#eceff7">
+    <meta name="theme-color" content="#071326">
     <meta name="color-scheme" content="dark">
 
     <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
@@ -14,24 +14,34 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon.png' | relative_url }}">
 
     <!-- Apply theme before paint to avoid flash -->
-    <!-- 默认暗色：仅在用户显式选择 light 时切换为亮色 -->
+    <!-- 默认深海星云（nebula-dark），平滑兼容历史 dark / light 缓存 -->
     <script>
       (function (doc) {
         var root = doc.documentElement;
-        var t = 'dark';
+        var presets = {
+          'classic-light': { mode: 'light', palette: 'classic', color: '#f2f5f3' },
+          'classic-dark':  { mode: 'dark',  palette: 'classic', color: '#0c0d10' },
+          'nebula-light':  { mode: 'light', palette: 'nebula',  color: '#f7f1eb' },
+          'nebula-dark':   { mode: 'dark',  palette: 'nebula',  color: '#071326' }
+        };
+        var preset = 'nebula-dark';
         try {
-          if (localStorage.getItem('aurora-theme') === 'light') t = 'light';
+          var saved = localStorage.getItem('aurora-theme');
+          if (saved && presets[saved]) preset = saved;
+          else if (saved === 'light') preset = 'classic-light';
+          else if (saved === 'dark') preset = 'nebula-dark';
         } catch (e) {}
-        root.setAttribute('data-theme', t);
-        root.style.colorScheme = t;
+        var meta = presets[preset];
+        root.setAttribute('data-theme', meta.mode);
+        root.setAttribute('data-palette', meta.palette);
+        root.setAttribute('data-preset', preset);
+        root.style.colorScheme = meta.mode;
 
         var themeColor = doc.querySelector('meta[name="theme-color"]');
-        if (themeColor) {
-          themeColor.content = themeColor.getAttribute('data-theme-color-' + t) || (t === 'light' ? '#eceff7' : '#0b1020');
-        }
+        if (themeColor) themeColor.content = meta.color;
 
         var colorScheme = doc.querySelector('meta[name="color-scheme"]');
-        if (colorScheme) colorScheme.content = t;
+        if (colorScheme) colorScheme.content = meta.mode;
       })(document);
     </script>
 
@@ -139,19 +149,32 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.2V6.8l9-2.2V16"/><path d="M9 10.2l9-2.2"/><ellipse cx="6.5" cy="18.2" rx="2.5" ry="1.8"/><ellipse cx="15.5" cy="16" rx="2.5" ry="1.8"/></svg>
                     </a>
                 </div>
-                <button class="theme-switch" type="button" data-theme-toggle aria-label="切换主题（暗色 / 亮色）" title="切换暗色 / 亮色主题">
-                    <span class="theme-switch__track" aria-hidden="true">
-                        <span class="theme-switch__icon theme-switch__icon--moon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <div class="theme-switch" role="radiogroup" aria-label="配色主题切换" data-theme-group>
+                    <button class="theme-switch__btn" type="button" role="radio" aria-checked="false" data-theme-preset="classic-light" title="云母松烟 · 浅色">
+                        <span class="theme-switch__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                         </span>
-                        <span class="theme-switch__icon theme-switch__icon--sun">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        <em class="theme-switch__name">松烟</em>
+                    </button>
+                    <button class="theme-switch__btn" type="button" role="radio" aria-checked="false" data-theme-preset="classic-dark" title="曜石流金 · 深色">
+                        <span class="theme-switch__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                         </span>
-                        <span class="theme-switch__thumb"></span>
-                    </span>
-                    <span class="theme-switch__label" data-theme-label-dark>暗色模式</span>
-                    <span class="theme-switch__label" data-theme-label-light>亮色模式</span>
-                </button>
+                        <em class="theme-switch__name">流金</em>
+                    </button>
+                    <button class="theme-switch__btn" type="button" role="radio" aria-checked="false" data-theme-preset="nebula-light" title="暖砂赤陶 · 浅色">
+                        <span class="theme-switch__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        </span>
+                        <em class="theme-switch__name">暖砂</em>
+                    </button>
+                    <button class="theme-switch__btn" type="button" role="radio" aria-checked="true" data-theme-preset="nebula-dark" title="深海星云 · 深色">
+                        <span class="theme-switch__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                        </span>
+                        <em class="theme-switch__name">星云</em>
+                    </button>
+                </div>
             </div>
         </aside>
 
