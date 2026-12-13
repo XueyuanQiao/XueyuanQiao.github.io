@@ -12,7 +12,7 @@ hide_header: true
 
     <div class="hero-stats">
         <div class="stat">
-            <span class="num" data-counter="280">0</span>
+            <span class="num" data-counter="291">0</span>
             <span class="label">Curated</span>
         </div>
         <div class="stat">
@@ -20,7 +20,7 @@ hide_header: true
             <span class="label">Topics</span>
         </div>
         <div class="stat">
-            <span class="num">2026.09.05</span>
+            <span class="num">2026.12.14</span>
             <span class="label">Reviewed</span>
         </div>
     </div>
@@ -32,16 +32,17 @@ hide_header: true
   <ul>
     <li><a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener"><span class="link-name">Agent = Model + Harness</span><span class="link-desc">Mitchell Hashimoto 提出 harness engineering 的原始一篇</span></a></li>
     <li><a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener"><span class="link-name">Harness Engineering</span><span class="link-desc">Martin Fowler 对 harness 的分类拆解与编码 Agent 实践</span></a></li>
-    <li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener"><span class="link-name">Harness Design</span><span class="link-desc">Anthropic 讲长周期应用开发的 harness 设计与跨会话交接</span></a></li>
-    <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><span class="link-name">Context Engineering</span><span class="link-desc">把提示工程推进到上下文预算、压缩与检索的系统方法</span></a></li>
-    <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener"><span class="link-name">Writing Tools for Agents</span><span class="link-desc">工具定义、返回值设计与工具自身的评测方法</span></a></li>
-    <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener"><span class="link-name">Building Effective Agents</span><span class="link-desc">从工作流到 Agent 的经典分级，先问要不要上 Agent</span></a></li>
-    <li><a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noopener"><span class="link-name">Managed Agents</span><span class="link-desc">把模型与执行层解耦，让接口在 harness 演进时保持稳定</span></a></li>
+    <li><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener"><span class="link-name">Harness Design</span><span class="link-desc">Anthropic 讲长周期应用开发的 harness 设计与跨会话交接</span></a></li>
+    <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><span class="link-name">Context Engineering</span><span class="link-desc">把提示工程推进到上下文预算、压缩与检索的系统方法</span></a></li>
+    <li><a href="https://www.anthropic.com/research/writing-tools-for-agents" target="_blank" rel="noopener"><span class="link-name">Writing Tools for Agents</span><span class="link-desc">工具定义、返回值设计与工具自身的评测方法</span></a></li>
+    <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener"><span class="link-name">Building Effective Agents</span><span class="link-desc">从工作流到 Agent 的经典分级，先问要不要上 Agent</span></a></li>
+    <li><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener"><span class="link-name">Managed Agents</span><span class="link-desc">把模型与执行层解耦，让接口在 harness 演进时保持稳定</span></a></li>
+    <li><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener"><span class="link-name">Agent Memory</span><span class="link-desc">Anthropic 拆解 Agent 跨会话记忆结构与离线整理（dreaming）机制</span></a></li>
     <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener"><span class="link-name">Anthropic Engineering</span><span class="link-desc">一手工程博客，harness、上下文、工具与技能的持续更新</span></a></li>
     <li><a href="https://github.com/humanlayer/12-factor-agents" target="_blank" rel="noopener"><span class="link-name">12-Factor Agents</span><span class="link-desc">让 Agent 达到生产可用的十二条工程原则</span></a></li>
     <li><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener"><span class="link-name">Spec Kit</span><span class="link-desc">GitHub 的规范驱动开发工具链，先定规格再让 Agent 实现</span></a></li>
     <li><a href="https://github.com/AutoJunjie/awesome-agent-harness" target="_blank" rel="noopener"><span class="link-name">Awesome Agent Harness</span><span class="link-desc">会话管理、工具设计、失败恢复与人工介入的资源聚合</span></a></li>
-    <li><a href="https://cookbook.openai.com" target="_blank" rel="noopener"><span class="link-name">OpenAI Cookbook</span><span class="link-desc">可运行的模型与 Agent 实践示例集</span></a></li>
+    <li><a href="https://developers.openai.com/cookbook" target="_blank" rel="noopener"><span class="link-name">OpenAI Cookbook</span><span class="link-desc">可运行的模型与 Agent 实践示例集</span></a></li>
   </ul>
 </div>
 
@@ -50,12 +51,13 @@ hide_header: true
   <h2><span class="link-cate-emoji">🔌</span>Agent 协议与开放标准</h2>
   <ul>
     <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener"><span class="link-name">Model Context Protocol</span><span class="link-desc">标准化 AI 应用连接数据源、工具和外部服务</span></a></li>
-    <li><a href="https://a2a-protocol.org" target="_blank" rel="noopener"><span class="link-name">A2A Protocol</span><span class="link-desc">跨厂商 Agent 之间发现能力并协作的互操作协议</span></a></li>
+    <li><a href="https://a2a-protocol.org" target="_blank" rel="noopener"><span class="link-name">A2A Protocol</span><span class="link-desc">Linux Foundation / AAIF 托管的跨厂商 Agent 发现与协作互操作协议</span></a></li>
     <li><a href="https://docs.ag-ui.com" target="_blank" rel="noopener"><span class="link-name">AG-UI</span><span class="link-desc">把 Agent 运行过程以事件流同步到前端界面的协议</span></a></li>
-    <li><a href="https://zed.dev/acp" target="_blank" rel="noopener"><span class="link-name">Agent Client Protocol</span><span class="link-desc">让编辑器与编码 Agent 解耦对接的开放协议</span></a></li>
+    <li><a href="https://agentclientprotocol.com" target="_blank" rel="noopener"><span class="link-name">Agent Client Protocol</span><span class="link-desc">让编辑器与编码 Agent 解耦对接的开放协议</span></a></li>
     <li><a href="https://agents.md" target="_blank" rel="noopener"><span class="link-name">AGENTS.md</span><span class="link-desc">在仓库中向编码 Agent 交代约定与流程的约定文件</span></a></li>
     <li><a href="https://agentskills.io" target="_blank" rel="noopener"><span class="link-name">Agent Skills</span><span class="link-desc">以 SKILL.md 渐进披露方式打包 Agent 能力的开放格式</span></a></li>
     <li><a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener"><span class="link-name">MCP Registry</span><span class="link-desc">MCP 官方服务器注册表，用于发现与治理可用工具源</span></a></li>
+    <li><a href="https://aaif.io" target="_blank" rel="noopener"><span class="link-name">Agentic AI Foundation</span><span class="link-desc">Linux Foundation 旗下中立基金会，托管 MCP、A2A 与 AGENTS.md 等开放标准</span></a></li>
   </ul>
 </div>
 
@@ -69,6 +71,7 @@ hide_header: true
     <li><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener"><span class="link-name">Claude Code</span><span class="link-desc">可在终端、IDE 与云端执行工程任务的 Anthropic Agent</span></a></li>
     <li><a href="https://openai.com/codex/" target="_blank" rel="noopener"><span class="link-name">OpenAI Codex</span><span class="link-desc">覆盖 CLI、IDE、桌面应用与云端任务的编码 Agent</span></a></li>
     <li><a href="https://antigravity.google" target="_blank" rel="noopener"><span class="link-name">Antigravity</span><span class="link-desc">Google 的 Agent 优先开发平台，覆盖桌面端与命令行</span></a></li>
+    <li><a href="https://geminicli.com" target="_blank" rel="noopener"><span class="link-name">Gemini CLI</span><span class="link-desc">Google 开源的终端编码 Agent，支持多模态输入与 MCP 扩展</span></a></li>
     <li><a href="https://devin.ai" target="_blank" rel="noopener"><span class="link-name">Devin</span><span class="link-desc">Cognition 的云端自主软件工程师与并行任务平台</span></a></li>
     <li><a href="https://devin.ai/desktop" target="_blank" rel="noopener"><span class="link-name">Devin Desktop</span><span class="link-desc">统一调度本地与云端编码 Agent 的桌面端，原 Windsurf</span></a></li>
     <li><a href="https://jules.google" target="_blank" rel="noopener"><span class="link-name">Jules</span><span class="link-desc">Google 的异步云端编码 Agent，直接产出 Pull Request</span></a></li>
@@ -79,7 +82,7 @@ hide_header: true
     <li><a href="https://opencode.ai" target="_blank" rel="noopener"><span class="link-name">OpenCode</span><span class="link-desc">支持多家模型供应商的开源终端编码 Agent</span></a></li>
     <li><a href="https://aider.chat" target="_blank" rel="noopener"><span class="link-name">Aider</span><span class="link-desc">基于 Git 工作流的开源终端结对编程工具</span></a></li>
     <li><a href="https://www.trae.ai" target="_blank" rel="noopener"><span class="link-name">Trae</span><span class="link-desc">字节跳动的 AI 原生 IDE，含 SOLO 自主开发模式</span></a></li>
-    <li><a href="https://factory.ai" target="_blank" rel="noopener"><span class="link-name">Factory</span><span class="link-desc">面向企业全生命周期的自主开发 Agent 平台</span></a></li>
+    <li><a href="https://factory.com" target="_blank" rel="noopener"><span class="link-name">Factory</span><span class="link-desc">面向企业全生命周期的自主开发 Agent 平台</span></a></li>
     <li><a href="https://openclaw.ai" target="_blank" rel="noopener"><span class="link-name">OpenClaw</span><span class="link-desc">自托管网关，把常用聊天软件接到本地编码 Agent</span></a></li>
   </ul>
 </div>
@@ -103,6 +106,9 @@ hide_header: true
     <li><a href="https://mastra.ai" target="_blank" rel="noopener"><span class="link-name">Mastra</span><span class="link-desc">面向 TypeScript 的 Agent、工作流、RAG 与评测工具集</span></a></li>
     <li><a href="https://docs.agno.com" target="_blank" rel="noopener"><span class="link-name">Agno</span><span class="link-desc">轻量高性能的多模态多 Agent 运行时与团队编排</span></a></li>
     <li><a href="https://dspy.ai" target="_blank" rel="noopener"><span class="link-name">DSPy</span><span class="link-desc">通过声明式模块和优化器编程、评测并改进模型流程</span></a></li>
+    <li><a href="https://spring.io/projects/spring-ai" target="_blank" rel="noopener"><span class="link-name">Spring AI</span><span class="link-desc">Spring 官方 AI 应用工程框架，统一接入模型、RAG 与 MCP 工具</span></a></li>
+    <li><a href="https://e2b.dev" target="_blank" rel="noopener"><span class="link-name">E2B</span><span class="link-desc">基于 Firecracker 微虚拟机的开源 AI Agent 代码执行沙箱云</span></a></li>
+    <li><a href="https://www.daytona.io" target="_blank" rel="noopener"><span class="link-name">Daytona</span><span class="link-desc">面向 AI Agent 的有状态代码沙箱，支持多系统环境、GPU 与分支分叉</span></a></li>
   </ul>
 </div>
 
@@ -111,14 +117,13 @@ hide_header: true
   <h2><span class="link-cate-emoji">🚦</span>LLM 网关与调用治理</h2>
   <ul>
     <li><a href="https://docs.litellm.ai" target="_blank" rel="noopener"><span class="link-name">LiteLLM</span><span class="link-desc">自托管 LLM 代理的事实标准；2026 年 3 月发生过 PyPI 投毒，务必锁版本并校验</span></a></li>
-    <li><a href="https://aigateway.envoyproxy.io" target="_blank" rel="noopener"><span class="link-name">Envoy AI Gateway</span><span class="link-desc">基于 Envoy 的 CNCF AI 网关，含推理网关与 MCP 网关</span></a></li>
+    <li><a href="https://theagentrouter.ai" target="_blank" rel="noopener"><span class="link-name">Agent Router</span><span class="link-desc">基于 Envoy 的开源 AI 与 MCP 网关，原 Envoy AI Gateway，现由 AAIF 托管</span></a></li>
     <li><a href="https://portkey.ai/docs" target="_blank" rel="noopener"><span class="link-name">Portkey</span><span class="link-desc">面向治理场景：虚拟密钥、预算上限、护栏与调用审计</span></a></li>
     <li><a href="https://developer.konghq.com/ai-gateway/" target="_blank" rel="noopener"><span class="link-name">Kong AI Gateway</span><span class="link-desc">在 API 网关上叠加多模型路由、限流、RBAC 与审计日志</span></a></li>
     <li><a href="https://apisix.apache.org" target="_blank" rel="noopener"><span class="link-name">Apache APISIX</span><span class="link-desc">高性能开源网关，提供 AI 代理、限流与插件化治理能力</span></a></li>
     <li><a href="https://higress.cn" target="_blank" rel="noopener"><span class="link-name">Higress</span><span class="link-desc">阿里开源的云原生 AI 网关，含多模型代理与 token 限流</span></a></li>
     <li><a href="https://github.com/maximhq/bifrost" target="_blank" rel="noopener"><span class="link-name">Bifrost</span><span class="link-desc">以 Go 编写的高性能开源 LLM 网关，主打低开销转发</span></a></li>
     <li><a href="https://github.com/QuantumNous/new-api" target="_blank" rel="noopener"><span class="link-name">New API</span><span class="link-desc">开源模型分发与计费系统，支持多渠道、令牌额度与日志</span></a></li>
-    <li><a href="https://github.com/songquanpeng/one-api" target="_blank" rel="noopener"><span class="link-name">One API</span><span class="link-desc">用统一 OpenAI 协议聚合多家模型并做密钥与配额管理</span></a></li>
     <li><a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener"><span class="link-name">Cloudflare AI Gateway</span><span class="link-desc">在边缘做模型调用的缓存、限速、重试与用量分析</span></a></li>
     <li><a href="https://vercel.com/docs/ai-gateway" target="_blank" rel="noopener"><span class="link-name">Vercel AI Gateway</span><span class="link-desc">单一端点接入多家模型，自带故障转移与用量归属</span></a></li>
   </ul>
@@ -131,13 +136,15 @@ hide_header: true
     <li><a href="https://arena.ai" target="_blank" rel="noopener"><span class="link-name">Arena</span><span class="link-desc">用匿名双盲对战收集偏好并排名模型，原 LMArena</span></a></li>
     <li><a href="https://artificialanalysis.ai" target="_blank" rel="noopener"><span class="link-name">Artificial Analysis</span><span class="link-desc">比较模型质量、速度、上下文、价格与供应商</span></a></li>
     <li><a href="https://www.swebench.com" target="_blank" rel="noopener"><span class="link-name">SWE-bench</span><span class="link-desc">用真实 GitHub Issue 衡量模型解决工程问题的能力</span></a></li>
+    <li><a href="https://www.tbench.ai" target="_blank" rel="noopener"><span class="link-name">Terminal-Bench</span><span class="link-desc">面向真实终端与命令行环境的编码 Agent 能力评测基准</span></a></li>
     <li><a href="https://www.langchain.com/langsmith/observability" target="_blank" rel="noopener"><span class="link-name">LangSmith</span><span class="link-desc">提供 Agent 追踪、数据集、评测、提示和部署监控</span></a></li>
     <li><a href="https://langfuse.com" target="_blank" rel="noopener"><span class="link-name">Langfuse</span><span class="link-desc">开源的 LLM 追踪、提示管理、指标与评测平台</span></a></li>
     <li><a href="https://www.helicone.ai" target="_blank" rel="noopener"><span class="link-name">Helicone</span><span class="link-desc">通过网关与 SDK 记录模型请求、成本、缓存和评测</span></a></li>
     <li><a href="https://arize.com/docs/phoenix" target="_blank" rel="noopener"><span class="link-name">Arize Phoenix</span><span class="link-desc">基于 OpenTelemetry 的开源追踪、实验与 AI 评测平台</span></a></li>
     <li><a href="https://www.braintrust.dev" target="_blank" rel="noopener"><span class="link-name">Braintrust</span><span class="link-desc">围绕数据集、实验、评分器和生产日志管理 AI 质量</span></a></li>
-    <li><a href="https://www.promptfoo.dev/" target="_blank" rel="noopener"><span class="link-name">Promptfoo</span><span class="link-desc">开源的提示 / Agent 回归评测、安全扫描与红队工具</span></a></li>
+    <li><a href="https://www.promptfoo.dev/" target="_blank" rel="noopener"><span class="link-name">Promptfoo</span><span class="link-desc">开源的提示 / Agent 回归评测、安全扫描与红队工具，现已加入 OpenAI</span></a></li>
     <li><a href="https://docs.ragas.io/en/stable/" target="_blank" rel="noopener"><span class="link-name">Ragas</span><span class="link-desc">为 RAG 和 Agent 提供指标、测试集与实验评测</span></a></li>
+    <li><a href="https://deepeval.com" target="_blank" rel="noopener"><span class="link-name">DeepEval</span><span class="link-desc">类 Pytest 风格的开源 LLM 与 Agent 单元测试及评测框架</span></a></li>
     <li><a href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener"><span class="link-name">Inspect AI</span><span class="link-desc">用于模型能力与安全评估的开源 Python 框架</span></a></li>
   </ul>
 </div>
@@ -150,7 +157,7 @@ hide_header: true
     <li><a href="https://claude.ai" target="_blank" rel="noopener"><span class="link-name">Claude</span><span class="link-desc">面向知识工作、写作、研究与代码协作的 AI 助手</span></a></li>
     <li><a href="https://gemini.google.com" target="_blank" rel="noopener"><span class="link-name">Gemini</span><span class="link-desc">连接 Google 生态的多模态研究与创作助手</span></a></li>
     <li><a href="https://grok.com" target="_blank" rel="noopener"><span class="link-name">Grok</span><span class="link-desc">结合实时信息检索、推理与内容生成的 xAI 助手</span></a></li>
-    <li><a href="https://copilot.microsoft.com" target="_blank" rel="noopener"><span class="link-name">Microsoft Copilot</span><span class="link-desc">贯通 Windows、Office 与浏览器的微软 AI 助手</span></a></li>
+    <li><a href="https://copilot.com" target="_blank" rel="noopener"><span class="link-name">Microsoft Copilot</span><span class="link-desc">贯通 Windows、Office 与浏览器的微软 AI 助手</span></a></li>
     <li><a href="https://chat.deepseek.com" target="_blank" rel="noopener"><span class="link-name">DeepSeek</span><span class="link-desc">提供推理、代码与通用对话能力的开放权重模型助手</span></a></li>
     <li><a href="https://www.kimi.com" target="_blank" rel="noopener"><span class="link-name">Kimi</span><span class="link-desc">面向长文档、深度搜索与办公任务的 AI 助手</span></a></li>
     <li><a href="https://chat.qwen.ai" target="_blank" rel="noopener"><span class="link-name">Qwen Studio</span><span class="link-desc">通义系列开源与闭源模型的统一入口，原 Qwen Chat</span></a></li>
@@ -172,6 +179,7 @@ hide_header: true
     <li><a href="https://huggingface.co" target="_blank" rel="noopener"><span class="link-name">Hugging Face</span><span class="link-desc">开放模型、数据集、应用托管与推理服务社区</span></a></li>
     <li><a href="https://openrouter.ai" target="_blank" rel="noopener"><span class="link-name">OpenRouter</span><span class="link-desc">通过统一 API、路由与计费接入多家模型</span></a></li>
     <li><a href="https://replicate.com" target="_blank" rel="noopener"><span class="link-name">Replicate</span><span class="link-desc">以 API 运行和部署开源及商业生成模型</span></a></li>
+    <li><a href="https://fal.ai" target="_blank" rel="noopener"><span class="link-name">fal</span><span class="link-desc">面向图像、视频与音频生成模型的低延迟 Serverless 推理 API</span></a></li>
     <li><a href="https://console.groq.com" target="_blank" rel="noopener"><span class="link-name">Groq</span><span class="link-desc">基于 LPU 的低延迟模型推理与开发平台</span></a></li>
     <li><a href="https://www.cerebras.ai" target="_blank" rel="noopener"><span class="link-name">Cerebras</span><span class="link-desc">基于晶圆级芯片的高吞吐模型推理与训练服务</span></a></li>
     <li><a href="https://www.together.ai" target="_blank" rel="noopener"><span class="link-name">Together AI</span><span class="link-desc">开放模型推理、微调、训练和专用端点平台</span></a></li>
@@ -194,7 +202,7 @@ hide_header: true
     <li><a href="https://bolt.new" target="_blank" rel="noopener"><span class="link-name">Bolt.new</span><span class="link-desc">StackBlitz 的浏览器内全栈应用生成与运行环境</span></a></li>
     <li><a href="https://replit.com" target="_blank" rel="noopener"><span class="link-name">Replit</span><span class="link-desc">在云端完成应用构建、调试、部署与运维的 Agent</span></a></li>
     <li><a href="https://firebase.studio" target="_blank" rel="noopener"><span class="link-name">Firebase Studio</span><span class="link-desc">Google 的云端 Agent 工作区，直连 Firebase 后端能力</span></a></li>
-    <li><a href="https://stitch.withgoogle.com" target="_blank" rel="noopener"><span class="link-name">Stitch</span><span class="link-desc">将自然语言或参考图转换为多屏 UI 与前端代码</span></a></li>
+    <li><a href="https://stitch.google.com" target="_blank" rel="noopener"><span class="link-name">Stitch</span><span class="link-desc">将自然语言或参考图转换为多屏 UI 与前端代码</span></a></li>
   </ul>
 </div>
 
@@ -230,14 +238,14 @@ hide_header: true
   <ul>
     <li><a href="https://claude.com/product/design" target="_blank" rel="noopener"><span class="link-name">Claude Design</span><span class="link-desc">通过提示词生成可编辑原型、文档与演示内容</span></a></li>
     <li><a href="https://www.figma.com" target="_blank" rel="noopener"><span class="link-name">Figma</span><span class="link-desc">集协作设计、原型、开发交付与 AI 生成于一体</span></a></li>
-    <li><a href="https://deepmind.google/models/gemini-image/" target="_blank" rel="noopener"><span class="link-name">Gemini Image</span><span class="link-desc">Google 的图像生成与精细编辑模型，即 Nano Banana</span></a></li>
+    <li><a href="https://deepmind.google/models/nano-banana/" target="_blank" rel="noopener"><span class="link-name">Gemini Image</span><span class="link-desc">Google 的图像生成与精细编辑模型，支持分层与矢量输出，即 Nano Banana</span></a></li>
     <li><a href="https://www.midjourney.com" target="_blank" rel="noopener"><span class="link-name">Midjourney</span><span class="link-desc">面向高质量图像创作、编辑和风格探索的平台</span></a></li>
     <li><a href="https://bfl.ai" target="_blank" rel="noopener"><span class="link-name">FLUX by Black Forest Labs</span><span class="link-desc">图像生成、编辑与开放权重模型家族</span></a></li>
     <li><a href="https://ideogram.ai" target="_blank" rel="noopener"><span class="link-name">Ideogram</span><span class="link-desc">侧重文字渲染、海报设计和品牌视觉的图像平台</span></a></li>
     <li><a href="https://www.recraft.ai" target="_blank" rel="noopener"><span class="link-name">Recraft</span><span class="link-desc">支持矢量图、品牌风格和设计资产生成的创作工具</span></a></li>
     <li><a href="https://www.krea.ai" target="_blank" rel="noopener"><span class="link-name">Krea</span><span class="link-desc">提供实时画布、图像生成、增强与视频创作工作流</span></a></li>
     <li><a href="https://comfy.org" target="_blank" rel="noopener"><span class="link-name">Comfy</span><span class="link-desc">面向视觉 AI 工作流的节点式创作引擎，可精细控制模型与参数</span></a></li>
-    <li><a href="https://www.canva.com/magic-studio/" target="_blank" rel="noopener"><span class="link-name">Canva Magic Studio</span><span class="link-desc">覆盖设计、营销内容、图像与视频生成的创作套件</span></a></li>
+    <li><a href="https://www.canva.com" target="_blank" rel="noopener"><span class="link-name">Canva</span><span class="link-desc">覆盖平面设计、营销内容、对话式 AI 创作与图像视频生成的套件</span></a></li>
     <li><a href="https://stability.ai" target="_blank" rel="noopener"><span class="link-name">Stability AI</span><span class="link-desc">Stable Diffusion 与 Stable Audio 等开放权重模型入口</span></a></li>
   </ul>
 </div>
@@ -249,13 +257,13 @@ hide_header: true
     <li><a href="https://grok.com/imagine" target="_blank" rel="noopener"><span class="link-name">Grok Imagine</span><span class="link-desc">由文本或图像生成带音频短视频的 xAI 创作工具</span></a></li>
     <li><a href="https://runway.com" target="_blank" rel="noopener"><span class="link-name">Runway</span><span class="link-desc">覆盖视频生成、编辑、角色与世界模型的创意平台</span></a></li>
     <li><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener"><span class="link-name">Veo by Google DeepMind</span><span class="link-desc">Google DeepMind 视频生成模型的能力与研究入口</span></a></li>
-    <li><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener"><span class="link-name">Google Flow</span><span class="link-desc">以 Veo 与 Gemini 为底座的镜头级 AI 影片创作工具</span></a></li>
+    <li><a href="https://flow.google.com" target="_blank" rel="noopener"><span class="link-name">Google Flow</span><span class="link-desc">以 Veo 与 Gemini 为底座的镜头级 AI 影片创作工具</span></a></li>
     <li><a href="https://www.klingai.com" target="_blank" rel="noopener"><span class="link-name">可灵 AI</span><span class="link-desc">快手的文本 / 图像生视频与视频编辑平台</span></a></li>
     <li><a href="https://jimeng.jianying.com" target="_blank" rel="noopener"><span class="link-name">即梦 AI</span><span class="link-desc">字节跳动旗下的中文图像、视频与故事创作工具</span></a></li>
     <li><a href="https://hailuoai.video" target="_blank" rel="noopener"><span class="link-name">海螺 AI</span><span class="link-desc">MiniMax 的视频生成、编辑与音画同步创作平台</span></a></li>
     <li><a href="https://wan.video" target="_blank" rel="noopener"><span class="link-name">通义万相</span><span class="link-desc">阿里开放权重视频生成模型的在线创作入口</span></a></li>
-    <li><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener"><span class="link-name">Luma Dream Machine</span><span class="link-desc">提供视频生成、图像创作与 3D 场景能力</span></a></li>
-    <li><a href="https://pika.art" target="_blank" rel="noopener"><span class="link-name">Pika</span><span class="link-desc">面向短视频生成、特效改造与社交内容创作</span></a></li>
+    <li><a href="https://lumalabs.ai" target="_blank" rel="noopener"><span class="link-name">Luma</span><span class="link-desc">面向影视级视频生成、图像创作与多模态 Agent 工作台的创意平台，原 Dream Machine</span></a></li>
+    <li><a href="https://pika.art" target="_blank" rel="noopener"><span class="link-name">Pika</span><span class="link-desc">多模型 AI 视频与视觉创意平台，覆盖短片、角色与特效制作</span></a></li>
     <li><a href="https://www.heygen.com" target="_blank" rel="noopener"><span class="link-name">HeyGen</span><span class="link-desc">面向数字人、翻译配音和多语言营销视频制作</span></a></li>
     <li><a href="https://www.synthesia.io" target="_blank" rel="noopener"><span class="link-name">Synthesia</span><span class="link-desc">面向企业培训、沟通和知识内容的数字人视频平台</span></a></li>
   </ul>
@@ -265,9 +273,9 @@ hide_header: true
 <div class="link-category">
   <h2><span class="link-cate-emoji">🎧</span>AI 音频与语音</h2>
   <ul>
-    <li><a href="https://elevenlabs.io" target="_blank" rel="noopener"><span class="link-name">ElevenLabs</span><span class="link-desc">提供语音合成、克隆、配音、音效与语音 Agent</span></a></li>
+    <li><a href="https://elevenlabs.io" target="_blank" rel="noopener"><span class="link-name">ElevenLabs</span><span class="link-desc">提供语音合成、克隆、配音、音乐、音效与语音 Agent</span></a></li>
     <li><a href="https://suno.com" target="_blank" rel="noopener"><span class="link-name">Suno</span><span class="link-desc">通过文本生成、编辑和续写完整音乐作品</span></a></li>
-    <li><a href="https://www.udio.com" target="_blank" rel="noopener"><span class="link-name">Udio</span><span class="link-desc">面向歌曲生成、延展、重混与分享的 AI 音乐平台</span></a></li>
+    <li><a href="https://www.udio.com" target="_blank" rel="noopener"><span class="link-name">Udio</span><span class="link-desc">面向歌曲生成、延展与重混的 AI 音乐平台，目前以站内创作分享为主</span></a></li>
     <li><a href="https://deepgram.com" target="_blank" rel="noopener"><span class="link-name">Deepgram</span><span class="link-desc">面向实时转写、理解与语音 Agent 的语音 API</span></a></li>
     <li><a href="https://www.assemblyai.com" target="_blank" rel="noopener"><span class="link-name">AssemblyAI</span><span class="link-desc">提供转写、说话人分离与音频理解模型的开发平台</span></a></li>
   </ul>
@@ -314,6 +322,7 @@ hide_header: true
     <li><a href="https://threejs.org" target="_blank" rel="noopener"><span class="link-name">Three.js</span><span class="link-desc">基于 WebGL / WebGPU 的浏览器端 3D 图形库</span></a></li>
     <li><a href="https://motion.dev" target="_blank" rel="noopener"><span class="link-name">Motion</span><span class="link-desc">支持 React、JavaScript 和 Vue 的 Web 动画库</span></a></li>
     <li><a href="https://vite.dev" target="_blank" rel="noopener"><span class="link-name">Vite</span><span class="link-desc">现代 Web 项目的开发服务器与构建工具，内置 Rolldown</span></a></li>
+    <li><a href="https://viteplus.dev" target="_blank" rel="noopener"><span class="link-name">Vite+</span><span class="link-desc">VoidZero 推出的一体化前端工具链，整合构建、测试、Lint 与格式化</span></a></li>
     <li><a href="https://biomejs.dev" target="_blank" rel="noopener"><span class="link-name">Biome</span><span class="link-desc">一体化的前端格式化、Lint 与导入整理工具链</span></a></li>
     <li><a href="https://oxc.rs" target="_blank" rel="noopener"><span class="link-name">Oxc</span><span class="link-desc">以 Rust 编写的高速 JavaScript 解析、Lint 与格式化工具</span></a></li>
     <li><a href="https://caniuse.com" target="_blank" rel="noopener"><span class="link-name">Can I use</span><span class="link-desc">查询 Web 特性在浏览器与版本中的支持情况</span></a></li>
@@ -373,7 +382,7 @@ hide_header: true
     <li><a href="https://rocketmq.apache.org" target="_blank" rel="noopener"><span class="link-name">Apache RocketMQ</span><span class="link-desc">面向金融级场景的消息中间件，支持事务消息与顺序消息</span></a></li>
     <li><a href="https://pulsar.apache.org" target="_blank" rel="noopener"><span class="link-name">Apache Pulsar</span><span class="link-desc">存算分离的分布式消息与流平台，支持多租户与地理复制</span></a></li>
     <li><a href="https://www.rabbitmq.com" target="_blank" rel="noopener"><span class="link-name">RabbitMQ</span><span class="link-desc">成熟的多协议消息代理，覆盖路由、确认与死信机制</span></a></li>
-    <li><a href="https://www.emqx.io" target="_blank" rel="noopener"><span class="link-name">EMQX</span><span class="link-desc">面向物联网与车联网的大规模 MQTT 消息代理</span></a></li>
+    <li><a href="https://www.emqx.com" target="_blank" rel="noopener"><span class="link-name">EMQX</span><span class="link-desc">面向物联网与车联网的大规模 MQTT 消息代理</span></a></li>
     <li><a href="https://nats.io" target="_blank" rel="noopener"><span class="link-name">NATS</span><span class="link-desc">轻量高性能的消息系统，含 JetStream 持久化与 KV 存储</span></a></li>
     <li><a href="https://nacos.io" target="_blank" rel="noopener"><span class="link-name">Nacos</span><span class="link-desc">动态配置管理、服务发现与服务元数据治理平台</span></a></li>
     <li><a href="https://www.apolloconfig.com" target="_blank" rel="noopener"><span class="link-name">Apollo</span><span class="link-desc">支持多环境、灰度发布与配置变更审计的配置中心</span></a></li>
@@ -405,7 +414,7 @@ hide_header: true
     <li><a href="https://vercel.com/docs" target="_blank" rel="noopener"><span class="link-name">Vercel</span><span class="link-desc">面向前端、AI 应用与弹性计算的云平台</span></a></li>
     <li><a href="https://docs.netlify.com/" target="_blank" rel="noopener"><span class="link-name">Netlify</span><span class="link-desc">提供 Web 部署、函数、构建与内容交付工作流</span></a></li>
     <li><a href="https://docs.railway.com/" target="_blank" rel="noopener"><span class="link-name">Railway</span><span class="link-desc">从代码仓库部署应用、数据库与后台服务</span></a></li>
-    <li><a href="https://fly.io/docs/" target="_blank" rel="noopener"><span class="link-name">Fly.io</span><span class="link-desc">在多区域运行应用、Machines、容器与持久卷</span></a></li>
+    <li><a href="https://docs.fly.io/" target="_blank" rel="noopener"><span class="link-name">Fly.io</span><span class="link-desc">在多区域运行应用、Machines、容器与持久卷</span></a></li>
     <li><a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener"><span class="link-name">AWS</span><span class="link-desc">覆盖计算、存储、数据库、AI 与全球基础设施的公有云</span></a></li>
     <li><a href="https://help.aliyun.com" target="_blank" rel="noopener"><span class="link-name">阿里云文档</span><span class="link-desc">覆盖 SAE、ACK、RDS、Tair 与云效流水线的产品文档</span></a></li>
     <li><a href="https://docs.docker.com/" target="_blank" rel="noopener"><span class="link-name">Docker</span><span class="link-desc">容器镜像、开发环境、构建与分发工具链</span></a></li>
@@ -468,6 +477,8 @@ hide_header: true
     <li><a href="https://www.raycast.com" target="_blank" rel="noopener"><span class="link-name">Raycast</span><span class="link-desc">整合启动器、扩展、自动化与 AI 的跨平台效率工作台</span></a></li>
     <li><a href="https://ghostty.org" target="_blank" rel="noopener"><span class="link-name">Ghostty</span><span class="link-desc">原生界面、GPU 加速的跨平台开源终端模拟器</span></a></li>
     <li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener"><span class="link-name">uv</span><span class="link-desc">以 Rust 编写的高速 Python 包与项目管理器</span></a></li>
+    <li><a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener"><span class="link-name">Ruff</span><span class="link-desc">Astral 推出的 Rust 编写高速 Python Linter 与代码格式化工具</span></a></li>
+    <li><a href="https://docs.astral.sh/ty/" target="_blank" rel="noopener"><span class="link-name">ty</span><span class="link-desc">Astral 推出的 Rust 编写高速 Python 类型检查器与语言服务器</span></a></li>
     <li><a href="https://codepen.io" target="_blank" rel="noopener"><span class="link-name">CodePen</span><span class="link-desc">在线编写、展示和分享前端示例与可部署片段</span></a></li>
     <li><a href="https://stackblitz.com" target="_blank" rel="noopener"><span class="link-name">StackBlitz</span><span class="link-desc">基于 WebContainers 的浏览器开发环境与应用平台</span></a></li>
     <li><a href="https://regex101.com" target="_blank" rel="noopener"><span class="link-name">regex101</span><span class="link-desc">支持多种引擎、解释和测试用例的正则调试器</span></a></li>
