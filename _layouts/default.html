@@ -1,10 +1,10 @@
 {% assign asset_version = site.time | date: '%s' %}
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-palette="nebula">
+<html lang="zh-CN" data-theme="dark" data-palette="classic">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#071326">
+    <meta name="theme-color" content="#0c0d10">
     <meta name="color-scheme" content="dark">
 
     <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon.png' | relative_url }}">
 
     <!-- Apply theme before paint to avoid flash -->
-    <!-- 默认深海星云（nebula-dark），平滑兼容历史 dark / light 缓存 -->
+    <!-- 默认曜石流金（classic-dark），平滑兼容历史 dark / light 缓存 -->
     <script>
       (function (doc) {
         var root = doc.documentElement;
@@ -24,12 +24,12 @@
           'nebula-light':  { mode: 'light', palette: 'nebula',  color: '#f7f1eb' },
           'nebula-dark':   { mode: 'dark',  palette: 'nebula',  color: '#071326' }
         };
-        var preset = 'nebula-dark';
+        var preset = 'classic-dark';
         try {
           var saved = localStorage.getItem('aurora-theme');
           if (saved && presets[saved]) preset = saved;
           else if (saved === 'light') preset = 'classic-light';
-          else if (saved === 'dark') preset = 'nebula-dark';
+          else if (saved === 'dark') preset = 'classic-dark';
         } catch (e) {}
         var meta = presets[preset];
         root.setAttribute('data-theme', meta.mode);
@@ -183,13 +183,13 @@
                     </a>
                 </div>
                 <div class="theme-switch" role="radiogroup" aria-label="配色主题切换" data-theme-group>
-                    <button class="theme-switch__btn theme-switch__btn--primary" type="button" role="radio" aria-checked="false" data-theme-preset="classic-dark" title="曜石流金 · 深色">
+                    <button class="theme-switch__btn theme-switch__btn--primary" type="button" role="radio" aria-checked="true" data-theme-preset="classic-dark" title="曜石流金 · 深色">
                         <span class="theme-switch__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                         </span>
                         <em class="theme-switch__name">流金</em>
                     </button>
-                    <button class="theme-switch__btn theme-switch__btn--primary" type="button" role="radio" aria-checked="true" data-theme-preset="nebula-dark" title="深海星云 · 深色">
+                    <button class="theme-switch__btn theme-switch__btn--primary" type="button" role="radio" aria-checked="false" data-theme-preset="nebula-dark" title="深海星云 · 深色">
                         <span class="theme-switch__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                         </span>

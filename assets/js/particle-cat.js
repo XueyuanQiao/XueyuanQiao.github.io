@@ -802,7 +802,7 @@
         "nebula-light": "247,241,235",
         "nebula-dark": "7,19,38"
       };
-      var arrivalColor = arrivalPalette[launchArrivalTheme] || "7,19,38";
+      var arrivalColor = arrivalPalette[launchArrivalTheme] || "12,13,16";
       launchContext.fillStyle = "rgba(" + arrivalColor + "," + darken * 0.96 + ")";
       launchContext.fillRect(0, 0, width, height);
     }
@@ -824,10 +824,10 @@
       } else if (storedTheme === "light") {
         launchArrivalTheme = "classic-light";
       } else {
-        launchArrivalTheme = "nebula-dark";
+        launchArrivalTheme = "classic-dark";
       }
     } catch (error) {
-      launchArrivalTheme = "nebula-dark";
+      launchArrivalTheme = "classic-dark";
     }
     launchTransition.classList.toggle("is-light-arrival", launchArrivalTheme === "classic-light" || launchArrivalTheme === "nebula-light");
     launchTransition.classList.add("is-active");

@@ -55,7 +55,7 @@
   function resolvePreset(raw) {
     if (raw && THEME_PRESETS[raw]) return raw;
     if (raw === "light") return "classic-light";
-    return "nebula-dark";
+    return "classic-dark";
   }
 
   function currentPreset() {
@@ -106,11 +106,11 @@
 
   function setThemePreset(nextPreset, event) {
     var key = resolvePreset(nextPreset);
+    try { localStorage.setItem(STORE_KEY, key); } catch (e) {}
     if (key === currentPreset()) return;
 
     var commit = function () {
       applyTheme(key);
-      try { localStorage.setItem(STORE_KEY, key); } catch (e) {}
     };
 
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -153,6 +153,12 @@
   }
 
   initTheme();
+
+  // Sync theme across open tabs when localStorage changes
+  window.addEventListener("storage", function (event) {
+    if (event.key !== STORE_KEY) return;
+    applyTheme(resolvePreset(event.newValue));
+  });
 
   // ========== DOM ready ==========
   function ready(fn) {
@@ -3768,11 +3774,11 @@
     initParticleField._done = true;
 
     var fallbackPalette = {
-      low: [54, 137, 255],
-      high: [190, 120, 255],
-      scan: [83, 245, 219],
-      star: [255, 201, 154],
-      alpha: 0.95,
+      low: [212, 152, 70],
+      high: [252, 220, 156],
+      scan: [84, 234, 190],
+      star: [248, 228, 192],
+      alpha: 1.0,
       additive: true
     };
 
